@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.aurora.todo.controller.TaskController"
+            prefWidth="1100" prefHeight="700" stylesheets="@../css/futuristic.css">
+	<top>
+		<HBox spacing="16" styleClass="header-bar">
+			<children>
+				<Label fx:id="headerTitle" text="Aurora Tasks" styleClass="title"/>
+				<Pane HBox.hgrow="ALWAYS"/>
+				<ToggleButton fx:id="themeToggle" text="Light" onAction="#onToggleTheme" />
+				<Button text="Exit" onAction="#onExit" />
+			</children>
+			<padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+		</HBox>
+	</top>
+	<left>
+		<VBox prefWidth="220" styleClass="sidebar">
+			<children>
+				<ListView fx:id="sidebarList" VBox.vgrow="ALWAYS"/>
+			</children>
+		</VBox>
+	</left>
+	<center>
+		<AnchorPane fx:id="rootPane" styleClass="content">
+			<children>
+				<VBox spacing="12" AnchorPane.topAnchor="16" AnchorPane.leftAnchor="16" AnchorPane.rightAnchor="16" AnchorPane.bottomAnchor="16">
+					<children>
+						<HBox spacing="10">
+							<TextField fx:id="searchField" promptText="Search tasks..."/>
+							<ComboBox fx:id="priorityFilter" prefWidth="160"/>
+							<Button text="Edit Selected" onAction="#onEditTask"/>
+							<Button text="Delete Selected" onAction="#onDeleteTask"/>
+						</HBox>
+						<TableView fx:id="taskTable" VBox.vgrow="ALWAYS">
+							<columns>
+								<TableColumn fx:id="completedCol" text="Done" prefWidth="70"/>
+								<TableColumn fx:id="titleCol" text="Title" prefWidth="200"/>
+								<TableColumn fx:id="descCol" text="Description" prefWidth="400"/>
+								<TableColumn fx:id="priorityCol" text="Priority" prefWidth="120"/>
+								<TableColumn fx:id="dueCol" text="Due Date" prefWidth="150"/>
+							</columns>
+						</TableView>
+					</children>
+				</VBox>
+				<Button fx:id="addFloatingButton" text="+"
+				        onAction="#onAddTask"
+				        styleClass="fab"
+				        AnchorPane.rightAnchor="24" AnchorPane.bottomAnchor="24" />
+			</children>
+		</AnchorPane>
+	</center>
+</BorderPane>
+
